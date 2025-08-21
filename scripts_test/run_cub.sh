@@ -1,0 +1,28 @@
+#!/bin/bash
+
+set -e
+set -x
+
+CUDA_VISIBLE_DEVICES=4 python test.py \
+    --dataset_name 'cub' \
+    --batch_size 128 \
+    --grad_from_block 6 \
+    --epochs 200 \
+    --num_workers 8 \
+    --use_ssb_splits \
+    --sup_weight 0.35 \
+    --weight_decay 5e-5 \
+    --transform 'imagenet' \
+    --lr 0.1 \
+    --eval_funcs 'v2' \
+    --warmup_teacher_temp 0.07 \
+    --teacher_temp 0.04 \
+    --warmup_teacher_temp_epochs 30 \
+    --memax_weight 2 \
+    --ffn_num 64\
+    --vpt_num -1 \
+    --scale '0.4'\
+    --temperature_r 5.\
+    --moe_num 8\
+    --model_path_load $DIR_NAME\
+    --exp_name cub_simgcd_adapter_l6_ffn512_s4_temp5_
